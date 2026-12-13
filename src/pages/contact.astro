@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import bg from '../assets/home/bg-4.jpg';
+---
+
+<Base title="Contact" description="Get in touch with Chris Shindelbower about marketing, creative and digital experience projects.">
+  <section class="page-hero contact">
+    <div class="bg-art">
+      <Image src={bg} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    </div>
+    <div class="wrap grid">
+      <div class="intro">
+        <span class="eyebrow">Reach out</span>
+        <h1>I look forward to connecting</h1>
+        <p class="lede">Use the form, or find me on LinkedIn.</p>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/cshindelbower/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+
+      <form
+        class="form"
+        name="contact"
+        method="POST"
+        action="/contact/thanks"
+        data-netlify="true"
+        netlify-honeypot="company-website"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden" aria-hidden="true">
+          <label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div class="row">
+          <label>
+            <span>First name <em aria-hidden="true">*</em></span>
+            <input name="first-name" autocomplete="given-name" required />
+          </label>
+          <label>
+            <span>Last name <em aria-hidden="true">*</em></span>
+            <input name="last-name" autocomplete="family-name" required />
+          </label>
+        </div>
+        <label>
+          <span>Email <em aria-hidden="true">*</em></span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <div class="row">
+          <label>
+            <span>Company</span>
+            <input name="company" autocomplete="organization" />
+          </label>
+          <label>
+            <span>Job title</span>
+            <input name="job-title" autocomplete="organization-title" />
+          </label>
+        </div>
+        <label>
+          <span>Phone</span>
+          <input type="tel" name="phone" autocomplete="tel" />
+        </label>
+        <label>
+          <span>Question / comment <em aria-hidden="true">*</em></span>
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">
+          Send message
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+        <p class="note muted"><em>*</em> Required</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { min-height: calc(100svh - 1px); padding-bottom: var(--section); }
+  .contact .bg-art { opacity: 0.55; }
+  .contact .bg-art img { object-position: 0% 50%; }
+  .grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .intro h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); }
+  .intro .lede { margin-bottom: 2rem; }
+  .intro svg { width: 1.1em; height: 1.1em; }
+
+  .form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: rgb(27 28 30 / 0.85);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  label { display: grid; gap: 0.4rem; font: 500 0.85rem var(--font-head); color: var(--muted); }
+  label em, .note em { color: var(--accent); font-style: normal; }
+  input,
+  textarea {
+    font: inherit;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea { resize: vertical; min-height: 140px; }
+  input:focus,
+  textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgb(253 98 98 / 0.2); }
+  .form button { justify-self: start; margin-top: 0.5rem; }
+  .note { margin: 0; font-size: 0.85rem; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; }
+  }
+</style>

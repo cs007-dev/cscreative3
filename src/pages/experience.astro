@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { roles, learning } from '../data/experience';
+import heroBg from '../assets/home/bg-footer.jpg';
+import learningBg from '../assets/home/bg-learning.jpg';
+
+const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${r.end === 'Present' ? 'Present' : r.end.split(' ').pop()}`;
+---
+
+<Base
+  title="Experience"
+  description="25 years leading creative, content and marketing teams at Bisk Education, Integrated Supply Network, Triad Retail Media and Blue Reef Digital."
+>
+  <section class="page-hero">
+    <div class="bg-art">
+      <Image src={heroBg} alt="" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" />
+    </div>
+    <div class="wrap">
+      <span class="eyebrow">Professional experience</span>
+      <h1>Bridging creative, marketing and technology</h1>
+      <p class="lede">
+        My diverse experience enables me to bridge common gaps within organizations, resulting in greater efficiencies,
+        enhanced collaboration, and innovative solutions to business challenges. I thrive on driving initiatives
+        forward, whether individually or as part of a team, effectively balancing stakeholder input, operations, and
+        strategy with creative execution that influences, engages, and converts.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/Chris-Shindelbower-Resume.pdf" target="_blank" rel="noopener">
+          View resumé (PDF)
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/cshindelbower/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section timeline-section">
+    <div class="wrap">
+      <ol class="timeline">
+        {
+          roles.map((r) => (
+            <li class="role reveal">
+              <div class="when">
+                <span class="years">{years(r)}</span>
+                <span class="muted">{r.start} – {r.end}</span>
+              </div>
+              <div class="what">
+                <h2>{r.title}</h2>
+                <p class="company">{r.company}</p>
+                <ul class="resp">
+                  {r.responsibilities.map((x) => <li>{x}</li>)}
+                </ul>
+                <details open>
+                  <summary>Key accomplishments</summary>
+                  <ul class="wins">
+                    {r.accomplishments.map((x) => <li>{x}</li>)}
+                  </ul>
+                </details>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section learning">
+    <div class="bg-art">
+      <Image src={learningBg} alt="" widths={[960, 1600, 2400]} sizes="100vw" />
+    </div>
+    <div class="wrap learning-grid reveal">
+      <div>
+        <span class="eyebrow">Always learning</span>
+        <h2>Continuous learning</h2>
+        <p class="muted">I am currently researching and advancing my knowledge in the following areas:</p>
+      </div>
+      <ul>
+        {learning.map((x) => <li>{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="wrap closing-inner reveal">
+      <h2>Let's work together</h2>
+      <div class="actions">
+        <a class="btn btn-primary" href="/contact">Contact me</a>
+        <a class="btn btn-ghost" href="/Chris-Shindelbower-Resume.pdf" target="_blank" rel="noopener">Download resumé</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero .bg-art { opacity: 0.7; }
+  .page-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 18ch; }
+  .page-hero .lede { margin-bottom: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+  .timeline-section { padding-top: 2rem; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .role {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    padding-block: 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .when { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; display: grid; gap: 0.25rem; }
+  .years { font: 300 1.75rem/1.2 var(--font-head); color: var(--accent); }
+  .when .muted { font-size: 0.85rem; }
+  .role h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; margin-bottom: 0.25rem; }
+  .company { font-family: var(--font-head); color: var(--blue); margin-bottom: 1.5rem; }
+  .resp { margin: 0 0 1.5rem; padding-left: 1.2rem; color: #d4d4d8; }
+  .resp li { margin-bottom: 0.5rem; }
+  .resp li::marker { color: var(--line); }
+  details {
+    background: var(--surface);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  summary {
+    cursor: pointer;
+    font: 500 0.8rem var(--font-head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .wins { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+  .wins li { position: relative; padding-left: 1.75rem; }
+  .wins li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.9rem;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .learning { overflow: hidden; }
+  .learning .bg-art { opacity: 0.6; }
+  .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .learning ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .learning li {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    background: rgb(27 28 30 / 0.8);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(8px);
+  }
+
+  .closing-inner { text-align: center; display: grid; justify-items: center; }
+
+  @media (max-width: 800px) {
+    .role { grid-template-columns: 1fr; gap: 1rem; }
+    .when { position: static; }
+    .learning-grid { grid-template-columns: 1fr; }
+  }
+</style>

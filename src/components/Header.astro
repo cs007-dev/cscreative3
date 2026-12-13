@@ -1,0 +1,173 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/experience', label: 'Experience' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Chris Shindelbower, home">
+      <Image src={logo} alt="" width={36} height={36} loading="eager" />
+      <span>Chris Shindelbower</span>
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="visually-hidden">Menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main" data-nav>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/contact" class="btn btn-primary nav-cta" aria-current={isActive('/contact') ? 'page' : undefined}>
+        Let's talk
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  matchMedia('(min-width: 820px)').addEventListener('change', () => setOpen(false));
+
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    transition: background-color 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    background: rgb(20 20 22 / 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgb(255 255 255 / 0.06);
+  }
+  /* backdrop-filter would make the fixed mobile menu position relative to the header */
+  .site-header.is-open { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .brand img { width: 32px; height: 32px; filter: brightness(1.6); }
+
+  .nav { display: flex; align-items: center; gap: 2rem; }
+  .nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--muted);
+    position: relative;
+    padding-block: 0.4rem;
+    transition: color 0.2s;
+  }
+  .nav ul a:hover,
+  .nav ul a[aria-current='page'] { color: var(--text); }
+  .nav ul a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .nav-cta { padding: 0.6em 1.2em; }
+
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+    position: relative;
+  }
+  .bars,
+  .bars::before,
+  .bars::after {
+    position: absolute;
+    left: 11px;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .bars { top: 21px; }
+  .bars::before { content: ''; left: 0; top: -7px; }
+  .bars::after { content: ''; left: 0; top: 7px; }
+  .is-open .bars { background: transparent; }
+  .is-open .bars::before { transform: translateY(7px) rotate(45deg); }
+  .is-open .bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 819px) {
+    .menu-toggle { display: block; }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 2rem var(--gutter);
+      background: var(--bg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    }
+    .is-open .nav { opacity: 1; visibility: visible; transform: none; }
+    .nav ul { flex-direction: column; gap: 1.25rem; }
+    .nav ul a { font-size: 1.75rem; font-weight: 300; color: var(--text); }
+  }
+</style>

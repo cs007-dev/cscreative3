@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Thank you" description="Thanks for reaching out.">
+  <section class="section">
+    <div class="wrap-narrow center">
+      <span class="eyebrow">Message sent</span>
+      <h1>Thanks for reaching out</h1>
+      <p class="lede">I'll get back to you soon. In the meantime, feel free to explore more of my work.</p>
+      <a class="btn btn-primary" href="/portfolio">View work</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .center { text-align: center; display: grid; justify-items: center; min-height: 50vh; align-content: center; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+</style>

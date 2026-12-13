@@ -1,0 +1,361 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+
+import heroBg from '../assets/home/bg-1.jpg';
+import servicesBg from '../assets/home/bg-2.jpg';
+import headshot from '../assets/home/img-3.png';
+import contourBg from '../assets/home/bg-4.jpg';
+import statsBg from '../assets/home/bg-5.jpg';
+import ctaBg from '../assets/home/bg-6.jpg';
+import videoPoster from '../assets/home/video-poster.png';
+import walmart from '../assets/clients/walmart.png';
+import samsclub from '../assets/clients/samsclub.png';
+import warnerbros from '../assets/clients/warnerbros.png';
+import smu from '../assets/clients/smu.png';
+
+const featured = (await getCollection('work', (w) => w.data.featured)).sort((a, b) => a.data.order - b.data.order);
+
+const services = [
+  {
+    title: 'Marketing Strategy',
+    body: 'Develop and execute a comprehensive marketing plan that amplifies your brand across relevant channels. Leverage platform capabilities to their full advantage by developing bespoke creative and messaging informed by insights and your ideal customer experience.',
+    icon: 'M3 3v18h18M7 15l4-4 3 3 6-6M15 8h5v5',
+  },
+  {
+    title: 'Video + Motion',
+    body: 'Put your story in motion with custom video production, animation and motion graphics that differentiate your brand and meet the content expectations of your target audience.',
+    icon: 'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  },
+  {
+    title: 'UX Design + Interactive',
+    body: 'Create memorable and engaging experiences that elevate your product or service and create a foundation for your story (and market) to expand and evolve.',
+    icon: 'M3 4h18v12H3zM8 20h8M12 16v4M8 9l3 3-3 3',
+  },
+  {
+    title: 'Tech + Product',
+    body: 'Realize operational efficiencies and scalable, repeatable solutions by leveraging technology to automate, iterate and productize your marketing efforts.',
+    icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
+  },
+];
+
+const stats = [
+  { value: '500+', label: 'Projects delivered' },
+  { value: '25', label: 'Years of experience' },
+  { value: '10+', label: 'Industry awards' },
+  { value: '4', label: 'Leadership roles' },
+];
+
+const clients = [
+  { src: walmart, alt: 'Walmart' },
+  { src: samsclub, alt: "Sam's Club" },
+  { src: warnerbros, alt: 'Warner Bros.' },
+  { src: smu, alt: 'Southern Methodist University' },
+];
+
+const poster = await getImage({ src: videoPoster, width: 700, format: 'webp' });
+const arrow = 'M5 12h14M13 6l6 6-6 6';
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="bg-art">
+      <Image src={heroBg} alt="" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Creative + Marketing Leader</span>
+      <h1>Combining creative and analytical thinking to drive business success</h1>
+      <p class="lede">
+        With a background in visual/UX design, video production, digital media, and development, I leverage diverse
+        creative, analytical and technical experience to deliver innovative and impactful solutions.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/portfolio">
+          View work
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d={arrow} /></svg>
+        </a>
+        <a class="btn btn-ghost" href="/contact">Let's talk</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#services" aria-label="Scroll to services"><span></span></a>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section services">
+    <div class="bg-art faint">
+      <Image src={servicesBg} alt="" widths={[960, 1600, 2400]} sizes="100vw" />
+    </div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What I do</span>
+        <h2>Marketing expertise with a creative perspective</h2>
+      </div>
+      <div class="service-grid">
+        {
+          services.map((s) => (
+            <article class="service reveal">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d={s.icon} />
+              </svg>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about">
+    <div class="bg-art contour">
+      <Image src={contourBg} alt="" widths={[800, 1400]} sizes="50vw" />
+    </div>
+    <div class="wrap about-grid">
+      <div class="portrait reveal">
+        <Image src={headshot} alt="Portrait of Chris Shindelbower" widths={[400, 700, 1000]} sizes="(max-width: 860px) 80vw, 480px" />
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">About</span>
+        <h2>Equal parts<br /><strong>strategy + execution.</strong></h2>
+        <p>
+          As a creative professional, I have developed advertising, content, and digital campaigns for major consumer
+          brands, including Walmart, PepsiCo, and P&amp;G. Additionally, I have successfully formed specialized teams
+          across various creative functions, encompassing video production, motion graphics, UX, visual design, and
+          front-end development.
+        </p>
+        <p>
+          In my role as a marketer, I have driven organic growth and optimized paid media initiatives targeting both
+          B2B and B2C audiences. I have spearheaded the development of nurture campaigns and digital touchpoint
+          enhancements, strategically aimed at boosting awareness, engagement, and demand. Overseeing significant
+          annual media budgets, I have improved conversion rates while achieving substantial cost savings and
+          performance improvements in paid advertising.
+        </p>
+        <a class="btn btn-ghost" href="/experience">
+          My experience
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d={arrow} /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="Key professional insights">
+    <div class="bg-art">
+      <Image src={statsBg} alt="" widths={[960, 1600, 2400]} sizes="100vw" />
+    </div>
+    <div class="wrap">
+      <dl class="stat-grid">
+        {
+          stats.map((s) => (
+            <div class="stat reveal">
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section class="clients" aria-label="Clients">
+    <div class="wrap clients-inner">
+      <span class="eyebrow">Selected clients</span>
+      <ul>
+        {
+          clients.map((c) => (
+            <li>
+              <Image src={c.src} alt={c.alt} height={56} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head split reveal">
+        <div>
+          <span class="eyebrow">Featured work</span>
+          <h2>Explore a few of my projects</h2>
+        </div>
+        <a class="btn btn-ghost" href="/portfolio">
+          View all work
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d={arrow} /></svg>
+        </a>
+      </div>
+      <div class="work-grid">
+        {featured.map((item) => <WorkCard item={item} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta">
+    <div class="bg-art">
+      <Image src={ctaBg} alt="" widths={[960, 1600, 2400]} sizes="100vw" />
+    </div>
+    <div class="wrap cta-grid">
+      <div class="orb reveal">
+        <video
+          src="/media/home-loop.mp4"
+          poster={poster.src}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"></video>
+      </div>
+      <div class="reveal">
+        <p class="lede">
+          From CD-ROM to the modern web, I've been creating interactive and dynamic user experiences for over 20 years.
+        </p>
+        <h2>What can we create together?</h2>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact">
+            Get in touch
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d={arrow} /></svg>
+          </a>
+          <a class="btn btn-ghost" href="/portfolio">View work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    align-items: center;
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: var(--header-h);
+  }
+  .hero .bg-art img { object-position: 50% 80%; }
+  .hero .bg-art::after {
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgb(20 20 22 / 0.6) 45%, transparent 75%),
+      linear-gradient(180deg, transparent 70%, var(--bg) 100%);
+  }
+  .hero-inner { padding-block: 4rem 6rem; }
+  .hero h1 { max-width: 16ch; }
+  .hero .lede { margin-bottom: 2.25rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 2rem;
+    translate: -50% 0;
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgb(255 255 255 / 0.3);
+    border-radius: 14px;
+  }
+  .scroll-cue span {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue span { animation: cue 1.8s ease-in-out infinite; }
+    @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+  }
+
+  section { isolation: isolate; }
+  .section-head { max-width: 720px; margin-bottom: 3rem; }
+  .section-head.split { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; }
+  .section-head h2 { margin: 0; }
+
+  /* Services */
+  .bg-art.faint { opacity: 0.55; }
+  .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .service {
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius);
+    background: rgb(27 28 30 / 0.75);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s;
+  }
+  .service:hover { border-color: rgb(253 98 98 / 0.45); }
+  .service .icon { width: 36px; height: 36px; color: var(--accent); margin-bottom: 1.5rem; }
+  .service p { font-size: 0.95rem; margin: 0; }
+
+  /* About */
+  .bg-art.contour { left: auto; width: 55%; opacity: 0.7; }
+  .bg-art.contour::after { background: linear-gradient(90deg, var(--bg), transparent 40%), linear-gradient(180deg, var(--bg), transparent 20%, transparent 80%, var(--bg)); }
+  .about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .portrait {
+    position: relative;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #2a2c31, var(--surface) 70%);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    max-width: 480px;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+  .about h2 strong { font-weight: 600; color: var(--accent); }
+  .about-copy p { color: var(--muted); }
+  .about-copy .btn { margin-top: 0.5rem; }
+
+  /* Stats */
+  .stats { position: relative; padding-block: clamp(4rem, 8vw, 6rem); }
+  .stats .bg-art { opacity: 0.6; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; }
+  .stat { display: flex; flex-direction: column-reverse; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .stat dd { margin: 0; font-family: var(--font-head); font-weight: 300; font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 1; color: var(--text); }
+  .stat dt { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; }
+
+  /* Clients */
+  .clients { padding-block: 3rem; border-block: 1px solid rgb(255 255 255 / 0.06); background: var(--surface); }
+  .clients-inner { display: flex; align-items: center; gap: 2rem 3rem; flex-wrap: wrap; justify-content: space-between; }
+  .clients .eyebrow { margin: 0; color: var(--muted); }
+  .clients ul { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 4rem; list-style: none; margin: 0; padding: 0; }
+  .clients img { height: 44px; width: auto; filter: brightness(0) invert(1); opacity: 0.7; transition: opacity 0.2s; }
+  .clients li:hover img { opacity: 1; }
+
+  /* Work */
+  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+  /* CTA */
+  .cta .bg-art { opacity: 0.8; }
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .orb {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    max-width: 460px;
+    width: 100%;
+    justify-self: center;
+    box-shadow: 0 0 120px rgb(136 156 231 / 0.18);
+    background: var(--surface);
+  }
+  /* The source video stacks colour (top half) over an alpha matte (bottom half); show only the colour half */
+  .orb video { width: 100%; height: auto; aspect-ratio: 1 / 2; }
+  .cta h2 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); }
+  .cta .lede { margin-bottom: 1.25rem; }
+
+  @media (max-width: 860px) {
+    .about-grid, .cta-grid { grid-template-columns: 1fr; }
+    .portrait { max-width: 320px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-grid { grid-template-columns: 1fr; }
+    .orb { max-width: 320px; }
+  }
+</style>
