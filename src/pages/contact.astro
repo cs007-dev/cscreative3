@@ -29,6 +29,8 @@ import bg from '../assets/home/bg-4.jpg';
         netlify-honeypot="company-website"
       >
         <input type="hidden" name="form-name" value="contact" />
+        <!-- Netlify uses a field named "subject" as the notification email's subject line. -->
+        <input type="hidden" name="subject" value="New message from cscreative.me" />
         <p class="visually-hidden" aria-hidden="true">
           <label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
         </p>
@@ -74,6 +76,17 @@ import bg from '../assets/home/bg-4.jpg';
     </div>
   </section>
 </Base>
+
+<script>
+  // Put the sender's name in the notification subject. Without JS the default value above is used.
+  const form = document.querySelector<HTMLFormElement>('form[name="contact"]');
+  form?.addEventListener('submit', () => {
+    const value = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? '';
+    const name = [value('first-name'), value('last-name')].filter(Boolean).join(' ');
+    const subject = form.elements.namedItem('subject') as HTMLInputElement | null;
+    if (subject && name) subject.value = `New message from ${name} via cscreative.me`;
+  });
+</script>
 
 <style>
   .contact { min-height: calc(100svh - 1px); padding-bottom: var(--section); }
