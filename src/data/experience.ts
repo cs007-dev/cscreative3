@@ -12,7 +12,7 @@ export const roles: Role[] = [
     title: 'AVP, Marketing - Product & Brand',
     company: 'Bisk Education',
     start: 'April 2020',
-    end: 'Present',
+    end: 'August 2024',
     responsibilities: [
       'Responsible for the internal marketing agency supporting enrollment growth for higher-education partners',
       'Manage teams specializing in strategy, SEO, paid media, marketing automation and creative development to drive effective full-funnel engagement and lead generation',
