@@ -3,11 +3,21 @@ export interface Role {
   company: string;
   start: string;
   end: string;
-  responsibilities: string[];
-  accomplishments: string[];
+  /** Short paragraph shown under the company; use for roles without bullet lists. */
+  summary?: string;
+  responsibilities?: string[];
+  accomplishments?: string[];
 }
 
 export const roles: Role[] = [
+  {
+    title: 'Senior Manager of Digital Marketing',
+    company: 'BST Global',
+    start: 'August 2024',
+    end: 'Present',
+    summary:
+      "Leading digital marketing and marketing operations for BST Global's innovative line of ERP and AI-enabled solutions for the AEC industry.",
+  },
   {
     title: 'AVP, Marketing - Product & Brand',
     company: 'Bisk Education',

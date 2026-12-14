@@ -5,12 +5,15 @@ import { roles, learning } from '../data/experience';
 import heroBg from '../assets/home/bg-footer.jpg';
 import learningBg from '../assets/home/bg-learning.jpg';
 
+// The resume PDF in public/ is out of date. Set to true once it's replaced.
+const showResume = false;
+
 const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${r.end === 'Present' ? 'Present' : r.end.split(' ').pop()}`;
 ---
 
 <Base
   title="Experience"
-  description="25 years leading creative, content and marketing teams at Bisk Education, Integrated Supply Network, Triad Retail Media and Blue Reef Digital."
+  description="25 years leading creative, content and marketing teams at BST Global, Bisk Education, Integrated Supply Network, Triad Retail Media and Blue Reef Digital."
 >
   <section class="page-hero">
     <div class="bg-art">
@@ -26,10 +29,21 @@ const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${
         strategy with creative execution that influences, engages, and converts.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="/Chris-Shindelbower-Resume.pdf" target="_blank" rel="noopener">
-          View resumé (PDF)
+        {
+          showResume && (
+            <a class="btn btn-primary" href="/Chris-Shindelbower-Resume.pdf" target="_blank" rel="noopener">
+              View resumé (PDF)
+            </a>
+          )
+        }
+        <a
+          class:list={['btn', showResume ? 'btn-ghost' : 'btn-primary']}
+          href="https://www.linkedin.com/in/cshindelbower/"
+          target="_blank"
+          rel="noopener"
+        >
+          LinkedIn
         </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/cshindelbower/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -47,15 +61,20 @@ const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${
               <div class="what">
                 <h2>{r.title}</h2>
                 <p class="company">{r.company}</p>
-                <ul class="resp">
-                  {r.responsibilities.map((x) => <li>{x}</li>)}
-                </ul>
-                <details open>
-                  <summary>Key accomplishments</summary>
-                  <ul class="wins">
-                    {r.accomplishments.map((x) => <li>{x}</li>)}
+                {r.summary && <p class="summary">{r.summary}</p>}
+                {!!r.responsibilities?.length && (
+                  <ul class="resp">
+                    {r.responsibilities.map((x) => <li>{x}</li>)}
                   </ul>
-                </details>
+                )}
+                {!!r.accomplishments?.length && (
+                  <details open>
+                    <summary>Key accomplishments</summary>
+                    <ul class="wins">
+                      {r.accomplishments.map((x) => <li>{x}</li>)}
+                    </ul>
+                  </details>
+                )}
               </div>
             </li>
           ))
@@ -85,7 +104,11 @@ const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${
       <h2>Let's work together</h2>
       <div class="actions">
         <a class="btn btn-primary" href="/contact/">Contact me</a>
-        <a class="btn btn-ghost" href="/Chris-Shindelbower-Resume.pdf" target="_blank" rel="noopener">Download resumé</a>
+        {
+          showResume && (
+            <a class="btn btn-ghost" href="/Chris-Shindelbower-Resume.pdf" target="_blank" rel="noopener">Download resumé</a>
+          )
+        }
       </div>
     </div>
   </section>
@@ -111,6 +134,7 @@ const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${
   .when .muted { font-size: 0.85rem; }
   .role h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; margin-bottom: 0.25rem; }
   .company { font-family: var(--font-head); color: var(--blue); margin-bottom: 1.5rem; }
+  .summary { margin: 0 0 1.5rem; color: #d4d4d8; max-width: 60ch; }
   .resp { margin: 0 0 1.5rem; padding-left: 1.2rem; color: #d4d4d8; }
   .resp li { margin-bottom: 0.5rem; }
   .resp li::marker { color: var(--line); }
