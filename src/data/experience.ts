@@ -94,8 +94,31 @@ export const roles: Role[] = [
   },
 ];
 
-export const learning = [
-  'Advanced AI prompt engineering for scalable marketing strategy development, content and creative asset automation/production',
-  'iOS development for AR (ARKit) applications, leading into Apple visionOS / Vision Pro use cases',
-  'Automated video creation',
+export interface Practice {
+  title: string;
+  text: string;
+}
+
+/** "AI in practice" section at the bottom of the experience page. */
+export const learning: Practice[] = [
+  {
+    title: 'AI-assisted web development',
+    text: 'Designing and building custom websites with Claude, from content migration and front-end code to deployment. This site is one of them.',
+  },
+  {
+    title: 'Creative workflow automation',
+    text: 'Connecting AI tools with the design stack, including Figma and Claude integrations, to cut repetitive production work and speed up the path from concept to finished asset.',
+  },
+  {
+    title: 'AI avatars for product video',
+    text: 'Developing AI presenters for product demo videos, so teams can produce and update polished walkthroughs without a studio shoot.',
+  },
+  {
+    title: 'Marketing operations and reporting',
+    text: 'Using AI to automate marketing systems and reporting, from pulling campaign and pipeline data together to turning it into clear dashboards and insights, so the team spends less time compiling numbers and more time acting on them.',
+  },
+  {
+    title: 'AI-powered web apps',
+    text: 'Building web apps that use image recognition and power interactive digital presentations.',
+  },
 ];

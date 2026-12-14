@@ -89,12 +89,22 @@ const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${
     </div>
     <div class="wrap learning-grid reveal">
       <div>
-        <span class="eyebrow">Always learning</span>
-        <h2>Continuous learning</h2>
-        <p class="muted">I am currently researching and advancing my knowledge in the following areas:</p>
+        <span class="eyebrow">AI in practice</span>
+        <h2>Putting AI to work</h2>
+        <p class="muted">
+          AI is now a working part of how I design, build and produce. I use it to move faster from idea to finished
+          product, automate the repetitive parts of creative work, and make things that weren't practical before.
+        </p>
       </div>
       <ul>
-        {learning.map((x) => <li>{x}</li>)}
+        {
+          learning.map((x) => (
+            <li>
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
@@ -174,6 +184,8 @@ const years = (r: (typeof roles)[number]) => `${r.start.split(' ').pop()} – ${
     border: 1px solid rgb(255 255 255 / 0.08);
     backdrop-filter: blur(8px);
   }
+  .learning li h3 { font-size: 1.05rem; margin: 0 0 0.35rem; color: var(--text, #f4f4f5); }
+  .learning li p { margin: 0; color: #d4d4d8; font-size: 0.95rem; }
 
   .closing-inner { text-align: center; display: grid; justify-items: center; }
 
