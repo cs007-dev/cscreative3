@@ -5,10 +5,10 @@ import logo from '../assets/brand/logo.png';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/experience', label: 'Experience' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/experience/', label: 'Experience' },
 ];
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
 ---
 
 <header class="site-header" data-header>
@@ -35,7 +35,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           ))
         }
       </ul>
-      <a href="/contact" class="btn btn-primary nav-cta" aria-current={isActive('/contact') ? 'page' : undefined}>
+      <a href="/contact/" class="btn btn-primary nav-cta" aria-current={isActive('/contact/') ? 'page' : undefined}>
         Let's talk
       </a>
     </nav>

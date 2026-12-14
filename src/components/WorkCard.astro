@@ -8,7 +8,7 @@ interface Props {
 }
 const { item, eager = false } = Astro.props;
 const d = item.data;
-const href = `/portfolio/${item.id}`;
+const href = `/portfolio/${item.id}/`;
 const Tag = d.comingSoon ? 'div' : 'a';
 ---
 
